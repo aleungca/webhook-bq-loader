@@ -21,3 +21,6 @@ steps:
 
 images:
   - 'northamerica-northeast2-docker.pkg.dev/$PROJECT_ID/finance-pipeline/webhook-bq-loader:$COMMIT_SHA'
+
+options:
+  logging: CLOUD_LOGGING_ONLY
