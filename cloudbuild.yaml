@@ -1,0 +1,23 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'northamerica-northeast2-docker.pkg.dev/$PROJECT_ID/finance-pipeline/webhook-bq-loader:$COMMIT_SHA', '.']
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'northamerica-northeast2-docker.pkg.dev/$PROJECT_ID/finance-pipeline/webhook-bq-loader:$COMMIT_SHA']
+
+  - name: 'gcr.io/google-cloud-sdk/slim'
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - webhook-bq-loader
+      - --image=northamerica-northeast2-docker.pkg.dev/$PROJECT_ID/finance-pipeline/webhook-bq-loader:$COMMIT_SHA
+      - --region=northamerica-northeast2
+      - --platform=managed
+      - --service-account=webhook-bq-loader-sa@$PROJECT_ID.iam.gserviceaccount.com
+      - --no-allow-unauthenticated
+      - --set-env-vars=BQ_PROJECT_ID=$PROJECT_ID,BQ_DATASET_ID=finance_tracker,BQ_TABLE_ID=webhook_raw_events
+      - --quiet
+
+images:
+  - 'northamerica-northeast2-docker.pkg.dev/$PROJECT_ID/finance-pipeline/webhook-bq-loader:$COMMIT_SHA'
