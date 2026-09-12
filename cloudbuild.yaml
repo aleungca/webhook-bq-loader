@@ -5,7 +5,7 @@ steps:
   - name: 'gcr.io/cloud-builders/docker'
     args: ['push', 'northamerica-northeast2-docker.pkg.dev/$PROJECT_ID/finance-pipeline/webhook-bq-loader:$COMMIT_SHA']
 
-  - name: 'us-docker.pkg.dev/cloudsdktool/cloud-sdk:slim'
+  - name: 'gcr.io/cloud-builders/gcloud'
     entrypoint: gcloud
     args:
       - run
